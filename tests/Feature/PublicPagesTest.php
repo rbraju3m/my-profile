@@ -20,9 +20,9 @@ it('renders the home page with every section filled from the database', function
             ->has('skills', 8)
             ->has('experiences', 1)
             ->has('education', 3)
-            ->has('featuredProjects', 9)
+            ->has('featuredProjects', 10)
             ->has('specializations', 3)
-            ->has('diagrams', 6)
+            ->has('diagrams', 7)
             ->where('site.title', 'Senior Software Engineer')
             ->etc());
 });
@@ -55,13 +55,13 @@ it('hides the client name when the admin switches it off', function () {
 });
 
 it('renders a case study with its diagram, status note and breadcrumbs', function () {
-    $this->get('/projects/ultrasound-dicom-integration')
+    $this->get('/projects/urit-bh-5390-cbc-integration')
         ->assertOk()
         ->assertSee('"@type":"BreadcrumbList"', false)
         ->assertInertia(fn (Assert $page) => $page
             ->component('Site/Projects/Show')
             ->where('project.status.value', 'built')
-            ->where('project.status_note', 'Validated end to end against a simulated machine; on-site rollout in progress.')
+            ->where('project.status_note', 'Tested with a simulated analyzer on a Windows VM and against a real MySQL 8; not yet installed at a hospital.')
             ->has('project.diagrams', 1)
             ->has('project.challenges', 4)
             ->etc());
@@ -72,7 +72,7 @@ it('lists projects with filters built from the data', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Site/Projects/Index')
-            ->has('projects', 20)
+            ->has('projects', 22)
             ->has('filters.statuses', 4)
             ->where('filters.technologies.0.slug', 'laravel')
             ->etc());

@@ -137,7 +137,7 @@ test('project filters narrow the list and are kept in a shareable URL', async ({
     await visit(page, '/projects');
     const cards = page.locator('main article');
     const total = await cards.count();
-    expect(total).toBe(20);
+    expect(total).toBe(22);
 
     await page.getByRole('searchbox').fill('ultrasound');
     await expect(cards).not.toHaveCount(total);

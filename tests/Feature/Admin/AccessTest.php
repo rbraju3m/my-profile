@@ -38,7 +38,7 @@ it('blocks guests from every admin route', function () {
     }
 
     // Nothing was changed on the way.
-    expect(Project::query()->count())->toBe(20);
+    expect(Project::query()->count())->toBe(22);
 });
 
 it('has no public registration or email password reset', function (string $uri) {
